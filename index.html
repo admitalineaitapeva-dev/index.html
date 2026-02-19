@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Italínea Itapeva | Móveis Planejados de Alto Padrão</title>
+  <meta name="description" content="Italínea Itapeva: 18 anos realizando sonhos com móveis planejados de alto padrão. Cozinhas, dormitórios, home office e espaços gourmet sob medida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A96E;
+      --gold-dark: #a8843e;
+      --dark: #1A1A1A;
+      --dark2: #232323;
+      --dark3: #111111;
+      --light: #FAFAF8;
+      --text: #2D2D2D;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.5s, box-shadow 0.5s;
+      padding: 0 2rem;
+    }
+
+    nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s;
+      background: none;
+      border: none;
+    }
+
+    nav.scrolled .nav-logo { color: var(--dark); }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    nav.scrolled .nav-links a { color: rgba(45,45,45,0.6); }
+    .nav-links a:hover { color: var(--gold) !important; }
+
+    .nav-cta {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid rgba(201,169,110,0.4);
+      color: var(--gold);
+      transition: all 0.3s;
+      cursor: pointer;
+      background: none;
+    }
+
+    nav.scrolled .nav-cta {
+      background: var(--gold);
+      color: white;
+      border-color: var(--gold);
+    }
+
+    .nav-cta:hover { background: var(--gold-dark); color: white; border-color: var(--gold-dark); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: white;
+      transition: all 0.3s;
+    }
+
+    nav.scrolled .hamburger span { background: var(--dark); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--dark);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .mobile-menu .mob-cta {
+      margin-top: 1rem;
+      padding: 0.8rem 2.5rem;
+      background: var(--gold);
+      color: white;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* HERO */
+    #inicio {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://i.postimg.cc/T27HFj8C/Italinea-2025-224.jpg') center/cover no-repeat;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      padding: 0 1.5rem;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201,169,110,0.4);
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      margin-bottom: 2rem;
+    }
+
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    .badge span {
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 em { color: var(--gold); font-style: italic; }
+
+    .hero-content p {
+      color: rgba(255,255,255,0.7);
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: white;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover { background: var(--gold-dark); transform: scale(1.02); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator:hover { color: white; }
+    .scroll-indicator svg { width: 24px; height: 24px; }
+
+    /* SECTIONS COMMON */
+    section { padding: 6rem 2rem; }
+
+    .section-label {
+      display: block;
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    .container { max-width: 1152px; margin: 0 auto; }
+    .container-lg { max-width: 1280px; margin: 0 auto; }
+
+    /* BRAND */
+    #marca { background: var(--light); }
+
+    .brand-top-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.3));
+      margin: 0 auto 4rem;
+    }
+
+    .brand-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .brand-text h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 2rem;
+    }
+
+    .brand-text h2 em { color: var(--gold); font-style: italic; }
+
+    .brand-text p {
+      color: rgba(45,45,45,0.7);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .brand-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .brand-rule .line { width: 48px; height: 1px; background: var(--gold); }
+
+    .brand-rule span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(45,45,45,0.4);
+    }
+
+    .brand-img-wrap { position: relative; }
+
+    .brand-img-inner {
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+
+    .brand-float-card {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -2rem;
+      background: white;
+      padding: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .brand-float-card .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .brand-float-card .lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(45,45,45,0.5);
+      margin-top: 0.3rem;
+      line-height: 1.5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(201,169,110,0.1);
+    }
+
+    .stat { text-align: center; }
+
+    .stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--dark);
+    }
+
+    .stat .lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(45,45,45,0.4);
+      margin-top: 0.4rem;
+    }
+
+    /* AMBIENTES */
+    #ambientes { background: var(--dark); }
+    #ambientes .section-title { color: white; margin-top: 1rem; margin-bottom: 2.5rem; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.3rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.4);
+      background: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .tab-btn:hover { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.3); }
+    .tab-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.05); }
+
+    .amb-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      opacity: 1;
+      transition: opacity 0.4s;
+    }
+
+    .amb-content.fade { opacity: 0; }
+
+    .amb-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .amb-info {
+      background: var(--dark2);
+      padding: 3rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .amb-info h3 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: white;
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .amb-info p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .amb-details { list-style: none; margin-bottom: 2.5rem; }
+
+    .amb-details li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      margin-bottom: 0.7rem;
+    }
+
+    .amb-details li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap 0.3s;
+    }
+
+    .link-arrow:hover { gap: 1.2rem; }
+    .link-arrow svg { width: 16px; height: 16px; }
+
+    /* JORNADA */
+    #jornada { background: var(--light); }
+    #jornada .section-title { color: var(--dark); margin: 1rem 0 0.8rem; }
+
+    .jornada-sub {
+      color: rgba(45,45,45,0.5);
+      font-size: 0.9rem;
+      font-weight: 300;
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto 4rem;
+      line-height: 1.8;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      position: relative;
+      background: white;
+      padding: 2rem;
+      border: 1px solid transparent;
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+
+    .step-card:hover { border-color: rgba(201,169,110,0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.06); }
+
+    .step-num {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(201,169,110,0.15);
+      line-height: 1;
+    }
+
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(201,169,110,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: background 0.3s;
+    }
+
+    .step-card:hover .step-icon { background: rgba(201,169,110,0.05); }
+    .step-icon svg { width: 20px; height: 20px; stroke: var(--gold); stroke-width: 1.5; fill: none; }
+    .step-card h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 0.7rem; font-weight: 400; }
+    .step-card p { font-size: 0.82rem; color: rgba(45,45,45,0.5); line-height: 1.8; font-weight: 300; }
+
+    /* DIFERENCIAIS */
+    #diferenciais { background: var(--dark); }
+    #diferenciais .section-title { color: white; margin: 1rem 0 3.5rem; }
+
+    .dif-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .dif-card {
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 2.5rem;
+      transition: border-color 0.4s;
+    }
+
+    .dif-card:hover { border-color: rgba(201,169,110,0.2); }
+
+    .dif-icon {
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(201,169,110,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      transition: border-color 0.3s;
+    }
+
+    .dif-card:hover .dif-icon { border-color: rgba(201,169,110,0.3); }
+    .dif-icon svg { width: 24px; height: 24px; stroke: var(--gold); stroke-width: 1.2; fill: none; }
+    .dif-card h4 { font-size: 1.2rem; color: white; margin-bottom: 1rem; font-weight: 400; }
+    .dif-card p { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.9; font-weight: 300; }
+
+    /* LOCALIZAÇÃO */
+    #localizacao { background: var(--light); }
+    #localizacao .section-title { color: var(--dark); margin: 1rem 0 3rem; }
+
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; }
+
+    .loc-grid iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+      filter: grayscale(1);
+      transition: filter 0.7s;
+    }
+
+    .loc-grid iframe:hover { filter: grayscale(0); }
+
+    .loc-info {
+      background: var(--dark);
+      padding: 3.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .loc-items { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 2.5rem; }
+    .loc-item { display: flex; align-items: flex-start; gap: 1.2rem; }
+
+    .loc-item-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201,169,110,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .loc-item-icon svg { width: 16px; height: 16px; stroke: var(--gold); stroke-width: 1.5; fill: none; }
+    .loc-item h4 { color: white; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.3rem; font-family: 'Jost', sans-serif; }
+    .loc-item p { color: rgba(255,255,255,0.4); font-size: 0.82rem; font-weight: 300; line-height: 1.7; }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid rgba(201,169,110,0.3);
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.3s;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .btn-outline-gold:hover { background: rgba(201,169,110,0.05); }
+
+    /* CTA */
+    #cta {
+      position: relative;
+      padding: 8rem 2rem;
+      text-align: center;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80') center/cover no-repeat fixed;
+    }
+
+    .cta-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.72); }
+    .cta-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+    .cta-line { width: 64px; height: 1px; background: var(--gold); margin: 0 auto 2.5rem; }
+    .cta-inner h2 { font-size: clamp(2rem, 4vw, 3.2rem); color: white; margin-bottom: 1.5rem; line-height: 1.2; }
+    .cta-inner h2 em { color: var(--gold); font-style: italic; }
+    .cta-inner p { color: rgba(255,255,255,0.5); font-size: 1rem; font-weight: 300; line-height: 1.8; max-width: 480px; margin: 0 auto 3rem; }
+    .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+    .btn-outline-white {
+      padding: 1rem 2.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: border-color 0.3s;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .btn-outline-white:hover { border-color: rgba(255,255,255,0.4); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark3);
+      padding: 3rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-logo { font-size: 1rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 300; color: rgba(255,255,255,0.7); font-family: 'Jost', sans-serif; }
+    .footer-logo span { color: var(--gold); }
+    .footer-addr { color: rgba(255,255,255,0.2); font-size: 0.7rem; letter-spacing: 0.1em; text-align: center; }
+    .footer-copy { color: rgba(255,255,255,0.15); font-size: 0.7rem; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .dif-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .brand-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .brand-float-card { left: 1rem; }
+      .amb-content { grid-template-columns: 1fr; }
+      .amb-info { padding: 2rem 1.5rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .dif-grid { grid-template-columns: 1fr; }
+      .loc-grid { grid-template-columns: 1fr; }
+      .loc-info { padding: 2.5rem 1.5rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button class="nav-logo" onclick="goTo('#inicio')">Italínea <span>Itapeva</span></button>
+    <ul class="nav-links">
+      <li><a onclick="goTo('#inicio')">Início</a></li>
+      <li><a onclick="goTo('#marca')">A Marca</a></li>
+      <li><a onclick="goTo('#ambientes')">Ambientes</a></li>
+      <li><a onclick="goTo('#jornada')">Experiência</a></li>
+      <li><a onclick="goTo('#diferenciais')">Diferenciais</a></li>
+      <li><a onclick="goTo('#localizacao')">Localização</a></li>
+    </ul>
+    <a href="https://wa.me/5515997017848?text=Olá! Gostaria de agendar uma consultoria de projeto." target="_blank" class="nav-cta">Agendar Consultoria</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="goTo('#inicio');toggleMenu()">Início</a>
+  <a onclick="goTo('#marca');toggleMenu()">A Marca</a>
+  <a onclick="goTo('#ambientes');toggleMenu()">Ambientes</a>
+  <a onclick="goTo('#jornada');toggleMenu()">Experiência</a>
+  <a onclick="goTo('#diferenciais');toggleMenu()">Diferenciais</a>
+  <a onclick="goTo('#localizacao');toggleMenu()">Localização</a>
+  <a href="https://wa.me/5515997017848?text=Olá! Gostaria de agendar uma consultoria de projeto." target="_blank" class="mob-cta">Agendar Consultoria</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      <span>18 anos de tradição em Itapeva</span>
+    </div>
+    <h1>Projetos de <em>Vida Feliz</em><br>e Ambientes Sob Medida</h1>
+    <p>Sua casa merece o padrão da maior da América Latina. Sua confiança merece a tradição da Italínea Itapeva.</p>
+    <a href="https://wa.me/5515997017848?text=Olá! Gostaria de agendar uma consultoria de projeto." target="_blank" class="btn-gold">Agendar Consultoria de Projeto</a>
+  </div>
+  <div class="scroll-indicator" onclick="goTo('#marca')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- MARCA -->
+<section id="marca">
+  <div class="container">
+    <div class="brand-top-line"></div>
+    <div class="reveal">
+      <span class="section-label">Nossa História</span>
+    </div>
+    <div class="brand-grid reveal">
+      <div class="brand-text">
+        <h2>18 anos de tradição<br><em>realizando sonhos</em><br>em Itapeva e região.</h2>
+        <p>Há quase duas décadas, a Italínea Itapeva transforma espaços em lares. Estaremos aqui hoje, na montagem e no pós-venda. Nossa história é construída com cada projeto entregue, cada cliente que nos recomenda.</p>
+        <p>Como representante da maior rede de móveis planejados da América Latina, trazemos para Itapeva o que há de mais sofisticado em design, tecnologia e acabamento sem que você precise sair da cidade.</p>
+        <div class="brand-rule">
+          <div class="line"></div>
+          <span>A maior da América Latina na sua casa</span>
+        </div>
+      </div>
+      <div class="brand-img-wrap">
+        <div class="brand-img-inner">
+          <img src="https://i.postimg.cc/V6Mng88m/Italinea-2025-538.jpg" alt="Interior sofisticado Italínea Itapeva" />
+        </div>
+        <div class="brand-float-card">
+          <div class="num">18</div>
+          <div class="lbl">Anos cuidando<br>do seu lar</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num">18</div><div class="lbl">Anos de Tradição</div></div>
+      <div class="stat"><div class="num">2.500+</div><div class="lbl">Projetos Entregues</div></div>
+      <div class="stat"><div class="num">98%</div><div class="lbl">Clientes Satisfeitos</div></div>
+      <div class="stat"><div class="num">#1</div><div class="lbl">América Latina</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENTES -->
+<section id="ambientes">
+  <div class="container-lg">
+    <div class="reveal">
+      <span class="section-label">Ambientes</span>
+      <h2 class="section-title">Conforto e Aconchego: Móveis Planejados<br><em>para quem exige o melhor.</em></h2>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab-btn active" onclick="setTab(0)">Cozinhas</button>
+      <button class="tab-btn" onclick="setTab(1)">Dormitórios</button>
+      <button class="tab-btn" onclick="setTab(2)">Home Office</button>
+      <button class="tab-btn" onclick="setTab(3)">Espaço Gourmet</button>
+    </div>
+    <div class="amb-content" id="ambContent">
+      <div class="amb-img">
+        <img id="ambImg" src="https://i.postimg.cc/28n96sLr/Italinea-2025-042-(1).jpg" alt="Cozinha Planejada" />
+      </div>
+      <div class="amb-info">
+        <h3 id="ambTitle">Cozinhas Planejadas de Alto Padrão</h3>
+        <p id="ambDesc">Funcionalidade e elegância se encontram em cada detalhe. Nossos projetos de cozinha combinam materiais premium com soluções inteligentes de armazenamento, criando o coração da sua casa.</p>
+        <ul class="amb-details" id="ambDetails">
+          <li>Bancadas em quartzo</li>
+          <li>Gavetas com amortecedor</li>
+          <li>Iluminação LED integrada</li>
+        </ul>
+        <a href="https://wa.me/5515997017848?text=Olá! Tenho interesse em um projeto de móveis planejados." target="_blank" class="link-arrow">
+          Solicitar projeto personalizado
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Sua Experiência</span>
+      <h2 class="section-title">Do sonho à realidade,<br><em>cada etapa com cuidado.</em></h2>
+      <p class="jornada-sub">Quem investe no melhor para o seu lar merece saber exatamente como será cada passo da jornada.</p>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Consultoria Exclusiva</h3>
+        <p>Não é apenas um vendedor — é um projetista dedicado que entende suas necessidades, estilo de vida e o potencial do seu espaço.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Projeto 3D Realista</h3>
+        <p>Visualize cada detalhe do seu projeto antes da produção. Cores, texturas e acabamentos ganham vida em renderizações fotorrealistas.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Montagem Especializada</h3>
+        <p>Equipe treinada que cuida do seu imóvel como se fosse o próprio. Montagem limpa, precisa e dentro do prazo combinado.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Pós-Venda de Verdade</h3>
+        <p>Nosso compromisso vai além da entrega. Suporte contínuo e garantia para que você tenha tranquilidade por muitos anos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Diferenciais</span>
+      <h2 class="section-title" style="color:white;">A maior rede de móveis planejados da América Latina<br><em>na sua casa.</em></h2>
+    </div>
+    <div class="dif-grid reveal">
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Durabilidade</h4>
+        <p>Para nós, um projeto só está completo quando sua família se sente segura. Por isso, cada ambiente da Italínea Itapeva conta com 5 anos de garantia de fábrica. É a solidez da maior da América Latina protegendo o seu investimento e o bem-estar de quem você ama, ano após ano.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></svg>
+        </div>
+        <h4>Feitos com amor</h4>
+        <p>O conforto de um projeto feito para durar tanto quanto o amor da sua família. Transformamos espaços em refúgios de bem-estar, com a confiança e o carinho de quem realiza sonhos em Itapeva há 18 anos.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">
+          <svg viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="3" x2="12" y2="22"/></svg>
+        </div>
+        <h4>Materiais Premium</h4>
+        <p>A excelência está nos detalhes: do fechamento suave e silencioso das portas ao toque refinado de texturas que evocam o natural. Cada detalhe é pensado para encantar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Visite-nos</span>
+      <h2 class="section-title">Venha conhecer nosso<br><em>showroom presencialmente.</em></h2>
+    </div>
+    <div class="loc-grid reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.5!2d-48.8756!3d-23.9822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRua+Benjamin+Constant%2C+400+-+Jardim+Ferrari%2C+Itapeva+-+SP!5e0!3m2!1spt-BR!2sbr!4v1"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Localização Italínea Itapeva">
+      </iframe>
+      <div class="loc-info">
+        <div class="loc-items">
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Endereço</h4>
+              <p>Rua Benjamin Constant, 400<br>Jardim Ferrari — Itapeva, SP</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Horário de Funcionamento</h4>
+              <p>Seg a Sex: 08:00 às 11:30 | 13:30 às 18:00<br>Sábado: 08:00 às 12:00</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Contato</h4>
+              <p>(15) 99701-7848<br>WhatsApp: (15) 99701-7848</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/dir//Rua+Benjamin+Constant,+400+-+Jardim+Ferrari,+Itapeva+-+SP" target="_blank" class="btn-outline-gold">
+          Como Chegar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner reveal">
+    <div class="cta-line"></div>
+    <h2>Pronto para transformar<br><em>seu espaço em lar?</em></h2>
+    <p>Agende sua consultoria de projeto sem compromisso. Nosso time de projetistas está pronto para ouvir seus sonhos e transformá-los em realidade.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/5515997017848?text=Olá! Gostaria de agendar uma consultoria de projeto." target="_blank" class="btn-gold">Agendar Consultoria de Projeto</a>
+      <a href="tel:+5515997017848" class="btn-outline-white">Ligar Agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Italínea <span>Itapeva</span></div>
+    <p class="footer-addr">Rua Benjamin Constant, 400 — Jardim Ferrari, Itapeva – SP</p>
+    <p class="footer-copy">© <span id="year"></span> Italínea Itapeva. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function goTo(id) {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+
+    const bg = document.getElementById('heroBg');
+    if (bg) bg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  });
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  const ambData = [
+    {
+      title: 'Cozinhas Planejadas de Alto Padrão',
+      desc: 'Funcionalidade e elegância se encontram em cada detalhe. Nossos projetos de cozinha combinam materiais premium com soluções inteligentes de armazenamento, criando o coração da sua casa.',
+      img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80',
+      details: ['Bancadas em quartzo', 'Gavetas com amortecedor', 'Iluminação LED integrada'],
+    },
+    {
+      title: 'Dormitórios que Inspiram Descanso',
+      desc: 'Cada centímetro pensado para o seu bem-estar. Closets funcionais, cabeceiras estofadas e acabamentos que transformam seu quarto em um verdadeiro refúgio de conforto.',
+      img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200&q=80',
+      details: ['Closets sob medida', 'Cabeceiras estofadas', 'Nichos iluminados'],
+    },
+    {
+      title: 'Home Office com Produtividade e Estilo',
+      desc: 'Trabalhar em casa nunca foi tão inspirador. Mesas amplas, organização impecável e o conforto que você merece para suas melhores ideias acontecerem.',
+      img: 'https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1200&q=80',
+      details: ['Gestão de cabos integrada', 'Estantes modulares', 'Iluminação funcional'],
+    },
+    {
+      title: 'Espaços Gourmet para Reunir e Celebrar',
+      desc: 'O lugar perfeito para criar memórias. Design que harmoniza churrasqueira, adega e bancada de preparo em um ambiente de pura sofisticação.',
+      img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+      details: ['Adegas climatizadas', 'Bancadas em porcelanato', 'Churrasqueira integrada'],
+    },
+  ];
+
+  function setTab(idx) {
+    const content = document.getElementById('ambContent');
+    content.classList.add('fade');
+
+    setTimeout(() => {
+      const d = ambData[idx];
+      document.getElementById('ambImg').src = d.img;
+      document.getElementById('ambImg').alt = d.title;
+      document.getElementById('ambTitle').textContent = d.title;
+      document.getElementById('ambDesc').textContent = d.desc;
+      const ul = document.getElementById('ambDetails');
+      ul.innerHTML = d.details.map(i => `<li>${i}</li>`).join('');
+      content.classList.remove('fade');
+    }, 350);
+
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  }
+</script>
+</body>
+</html>
